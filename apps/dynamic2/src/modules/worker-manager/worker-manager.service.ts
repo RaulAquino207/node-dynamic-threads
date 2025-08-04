@@ -1,8 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { IWorkerManager } from 'apps/dynamic2/src/modules/worker-manager/contracts/worker-manager.interface';
 import { Worker } from 'worker_threads';
-import { join } from 'path';
-import { IWorkerManager } from 'apps/dynamic1/src/modules/worker-manager/contracts/worker-manager.interface';
-// import './config-worker';
 
 @Injectable()
 export class WorkerManagerService implements IWorkerManager, OnModuleDestroy {
@@ -15,8 +14,7 @@ export class WorkerManagerService implements IWorkerManager, OnModuleDestroy {
         await this.removeWorker(configId);
       }
 
-      // const workerPath = join(__dirname, 'config-worker.js');
-      const workerPath = "/home/ubuntu-2404/Repositories/node-dynamic-threads/apps/dynamic1/src/modules/worker-manager/config-worker.js";
+      const workerPath = "/home/ubuntu-2404/Repositories/node-dynamic-threads/apps/dynamic2/src/modules/worker-manager/config-worker.js";
 
       const worker = new Worker(workerPath, {
         workerData: {

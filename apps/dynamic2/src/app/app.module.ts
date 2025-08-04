@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { WorkersModule } from 'apps/dynamic2/src/modules/worker-manager/worker-manager.module';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [WorkersModule],
+  controllers: [],
+  providers: [],
 })
 export class AppModule {}
